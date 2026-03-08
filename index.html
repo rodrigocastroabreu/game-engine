@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Engine - Construct Style</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/editor.css" />
+  </head>
+  <body>
+    <div id="game-engine">
+      <div class="menu-bar">
+        <button class="menu-item" id="menu-file">File</button>
+        <button class="menu-item" id="menu-edit">Edit</button>
+        <button class="menu-item" id="menu-project">Project</button>
+        <button class="menu-item" id="menu-add-object">Add Object</button>
+        <button class="menu-item run-btn" id="run-game">▶ Run Game</button>
+        <button class="menu-item stop-btn" id="stop-game" disabled>⏹ Stop</button>
+        <button class="menu-item" id="menu-help">Help</button>
+      </div>
+
+      <div class="editor-container">
+        <div class="panel project-panel">
+          <div class="panel-header">Project</div>
+          <div class="panel-content">
+            <div class="project-info">
+              <div class="project-name">My Game Project</div>
+              <div class="project-stats">
+                <div class="stat">Objects: <span id="object-count">0</span></div>
+                <div class="stat">Events: <span id="event-count">0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel hierarchy-panel">
+          <div class="panel-header">
+            Objects
+            <button class="add-btn" id="add-object-btn" title="Add Object">+</button>
+          </div>
+          <div class="panel-content">
+            <div id="objects-list" class="objects-list"></div>
+          </div>
+        </div>
+
+        <div class="canvas-container">
+          <div class="canvas-header">
+            <span>Canvas</span>
+            <div class="canvas-controls">
+              <button id="zoom-out" title="Zoom Out">−</button>
+              <span id="zoom-level">100%</span>
+              <button id="zoom-in" title="Zoom In">+</button>
+              <button id="toggle-grid" class="active" title="Toggle Grid">⊞</button>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="game-canvas" width="800" height="600"></canvas>
+          </div>
+        </div>
+
+        <div class="panel properties-panel">
+          <div class="panel-header">Properties</div>
+          <div class="panel-content">
+            <div id="properties-content" class="properties-content">
+              <div class="no-selection">Select an object to edit properties</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="events-panel">
+        <div class="panel-header">
+          Events & Logic
+          <button class="add-btn" id="add-event-btn" title="Add Event">+</button>
+        </div>
+        <div class="panel-content">
+          <div id="events-list" class="events-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modal-title">Add Object</h3>
+          <button class="close-modal" id="close-modal">×</button>
+        </div>
+        <div class="modal-content" id="modal-content"></div>
+      </div>
+    </div>
+
+    <div id="tutorial-overlay" class="tutorial-overlay hidden">
+      <div class="tutorial-box">
+        <div class="tutorial-content" id="tutorial-content"></div>
+        <div class="tutorial-controls">
+          <button id="tutorial-prev">Previous</button>
+          <span id="tutorial-step">1 / 5</span>
+          <button id="tutorial-next">Next</button>
+          <button id="tutorial-skip">Skip Tutorial</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/objects.js"></script>
+    <script type="module" src="/js/engine.js"></script>
+    <script type="module" src="/js/events.js"></script>
+    <script type="module" src="/js/editor.js"></script>
+    <script type="module" src="/js/tutorial.js"></script>
+  </body>
+</html>
